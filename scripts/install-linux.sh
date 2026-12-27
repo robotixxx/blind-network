@@ -54,7 +54,14 @@ asset="bnw-linux-$asset_arch"
 download "$release/$asset" "$tmpdir/$asset"
 download "$release/SHA256SUMS" "$tmpdir/SHA256SUMS"
 expected=$(awk -v name="dist/$asset" '$2 == name { print $1 }' "$tmpdir/SHA256SUMS")
-actual=$(sha256sum "$tmpdir/$asset" | awk '{ print $1 }')
+if command -v sha256sum >/dev/null 2>&1; then
+  actual=$(sha256sum "$tmpdir/$asset" | awk '{ print $1 }')
+elif command -v shasum >/dev/null 2>&1; then
+  actual=$(shasum -a 256 "$tmpdir/$asset" | awk '{ print $1 }')
+else
+  echo 'sha256sum or shasum is required to verify the download.' >&2
+  exit 1
+fi
 if [ -z "$expected" ] || [ "$expected" != "$actual" ]; then
   echo 'Download checksum did not match; refusing to install.' >&2
   exit 1
@@ -62,7 +69,9 @@ fi
 
 download "$raw/bnwrc-vps" "$tmpdir/bnwrc-vps"
 download "$raw/deploy/vps/dir-vps.key.pub" "$tmpdir/dir-vps.key.pub"
-download "$release/bnw-proxy@.service" "$tmpdir/bnw-proxy@.service"
+if [ "$mode" = "--service" ]; then
+  download "$release/bnw-proxy@.service" "$tmpdir/bnw-proxy@.service"
+fi
 if [ "$(wc -c < "$tmpdir/dir-vps.key.pub")" -ne 32 ]; then
   echo 'Downloaded directory public key has an invalid size.' >&2
   exit 1
@@ -71,10 +80,17 @@ fi
 data_dir="$HOME/.local/share/bnw"
 bin_dir="$HOME/.local/bin"
 mkdir -p "$data_dir/data" "$bin_dir"
-install -m 0755 "$tmpdir/$asset" "$data_dir/bnw-bin.new"
+cp "$tmpdir/$asset" "$data_dir/bnw-bin.new"
+chmod 0755 "$data_dir/bnw-bin.new"
 mv "$data_dir/bnw-bin.new" "$data_dir/bnw-bin"
-[ -e "$data_dir/bnwrc-vps" ] || install -m 0644 "$tmpdir/bnwrc-vps" "$data_dir/bnwrc-vps"
-[ -e "$data_dir/data/dir-vps.key.pub" ] || install -m 0644 "$tmpdir/dir-vps.key.pub" "$data_dir/data/dir-vps.key.pub"
+if [ ! -e "$data_dir/bnwrc-vps" ]; then
+  cp "$tmpdir/bnwrc-vps" "$data_dir/bnwrc-vps"
+  chmod 0644 "$data_dir/bnwrc-vps"
+fi
+if [ ! -e "$data_dir/data/dir-vps.key.pub" ]; then
+  cp "$tmpdir/dir-vps.key.pub" "$data_dir/data/dir-vps.key.pub"
+  chmod 0644 "$data_dir/data/dir-vps.key.pub"
+fi
 
 cat > "$bin_dir/bnw" <<'WRAPPER'
 #!/bin/sh
@@ -91,7 +107,7 @@ case ":$PATH:" in
 esac
 
 if [ "${1:-}" = "--run" ]; then
-  exec "$bin_dir/bnw" proxy -config bnwrc-vps
+  "$bin_dir/bnw" proxy -config bnwrc-vps
 elif [ "$mode" = "--service" ]; then
   if ! command -v systemctl >/dev/null 2>&1 || ! command -v sudo >/dev/null 2>&1; then
     echo 'systemd and sudo are required for --service.' >&2
@@ -100,12 +116,13 @@ elif [ "$mode" = "--service" ]; then
   fi
   service_name="bnw-proxy@$(id -un).service"
   sudo -v
-  sudo install -m 0644 "$tmpdir/bnw-proxy@.service" /etc/systemd/system/bnw-proxy@.service
+  sudo cp "$tmpdir/bnw-proxy@.service" /etc/systemd/system/bnw-proxy@.service
+  sudo chmod 0644 /etc/systemd/system/bnw-proxy@.service
   sudo systemctl daemon-reload
   sudo systemctl enable --now "$service_name"
   echo "BNW proxy is running as a system service for $(id -un) and will start at boot."
   echo "Check it with: sudo systemctl status $service_name"
 else
   echo 'Start the local proxy with: ~/.local/bin/bnw proxy -config bnwrc-vps'
-  echo 'Or install and start it as a systemd user service with: install-linux.sh --service'
+  echo 'Or enable the optional systemd service with: install-linux.sh --service'
 fi

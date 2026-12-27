@@ -16,37 +16,31 @@ browser can use to open `.bnw` sites. The current shared network is set up for
 The package includes the Windows client, the public directory verification key,
 and the matching network config. No installer or admin rights are needed.
 
-## Linux (64-bit PC)
+## Linux
 
-Install the client, verify its checksum, configure a systemd service, and start
-the proxy with one command. The script asks for sudo access to install the
-service; BNW itself runs as your normal user:
-
-```sh
-curl -fsSL https://github.com/robotixxx/blind-network/releases/download/v0.0.1/install-linux.sh | sh -s -- --service
-```
-
-The proxy listens at `127.0.0.1:5165` and starts automatically at boot. Check or
-control it with:
-
-```sh
-sudo systemctl status "bnw-proxy@$(id -un).service"
-sudo systemctl restart "bnw-proxy@$(id -un).service"
-sudo systemctl stop "bnw-proxy@$(id -un).service"
-sudo systemctl start "bnw-proxy@$(id -un).service"
-```
-
-Follow its logs with `sudo journalctl -u "bnw-proxy@$(id -un).service" -f`.
-On a system without systemd, start the proxy in the current terminal instead:
+The installer works across Linux distributions and does not call `apt`, `dnf`,
+`pacman`, or another package manager. It selects a matching BNW build, verifies
+its SHA-256 checksum, and installs it for your user. Start the proxy in the
+current terminal with:
 
 ```sh
 curl -fsSL https://github.com/robotixxx/blind-network/releases/download/v0.0.1/install-linux.sh | sh -s -- --run
 ```
 
-Keep that terminal open while browsing. The proxy listens at `127.0.0.1:5165`.
+If `curl` is not installed but `wget` is, use:
+
+```sh
+wget -qO- https://github.com/robotixxx/blind-network/releases/download/v0.0.1/install-linux.sh | sh -s -- --run
+```
+
+The proxy listens at `127.0.0.1:5165`; leave the terminal open while browsing.
+The `--run` option does not need systemd or sudo. To optionally install the
+systemd service on a system that uses systemd, replace `--run` with `--service`.
+That option needs sudo and starts BNW at boot.
+
 For other supported Linux architectures, use the same command; the installer
-selects the matching release build. To install without starting the proxy,
-remove `--service`.
+selects the matching release build. To install without starting it, remove
+`--run`.
 
 ## Configure Firefox
 
