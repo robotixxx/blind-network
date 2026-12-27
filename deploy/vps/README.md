@@ -9,7 +9,7 @@ Run these commands from the repository on your build machine. Replace the IP
 with the VPS address if you are deploying elsewhere:
 
 ```sh
-VPS=root@162.35.12.214
+VPS=root@YOUR_VPS_ADDRESS
 scp dist/bnw-linux-amd64 "$VPS:/tmp/bnw"
 scp deploy/vps/https_server.py "$VPS:/tmp/https_server.py"
 scp -r demo-site "$VPS:/tmp/demo-site"

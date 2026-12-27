@@ -6,21 +6,8 @@ the demo site.
 
 ## Edit the shared first website
 
-The first site is:
-
-`http://aglisfx5b3kn6ajuk5foc3gyf6lvjmy3ypoetqqzk3zkif4fp6caf6xb.bnw/`
-
-Its source file in this repository is `demo-site/index.html`. Edit that file,
-commit and push your changes, then update `/srv/bnw-site/index.html` on a VPS
-where you have administrator access. Restart its website service after copying
-the file:
-
-```sh
-sudo systemctl restart bnw-website
-```
-
-If you are using the project VPS, use your own authorized SSH account and key;
-never share a private SSH key. The VPS deploy guide explains the service setup.
+The first site is linked from the project README. Its source file is
+`demo-site/index.html`. Edit that file and submit the change to the repository.
 
 ## Make a small HTML site
 

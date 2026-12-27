@@ -26,7 +26,7 @@ chmod 0755 ./bnw-linux-amd64
   -nick relay-yourname \
   -listen 0.0.0.0:7005 \
   -advertise YOUR_PUBLIC_IP:7005 \
-  -dir http://162.35.12.214:7000 \
+  -dir DIRECTORY_URL \
   -dir-pub ./dir-vps.key.pub \
   -identity ./data/relay-yourname.key \
   -disable-exit

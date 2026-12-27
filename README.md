@@ -184,23 +184,12 @@ hidden-service streams have the additional end-to-end encryption described above
 - [Add a non-exit relay](docs/ADD_A_RELAY.md)
 - [Deploy the initial network to a Debian VPS](deploy/vps/README.md)
 
-## Network notes
+## Using the shared network
 
-The initial BNW network uses one directory and three relays on one VPS. It is
-enough to try `.bnw` sites, but it is not a distributed set of independent
-operators. Its relays have general internet exit traffic disabled.
-
-## Current limits
-
-- Relays and directory communicate over plain TCP/HTTP. Signatures protect the
-  authenticity of relay consensus and service descriptors, but this does not
-  provide link confidentiality or protect availability.
-- No flow-control (SENDME) or traffic padding yet.
-- The directory is centralized; relay registrations and service descriptors are
-  stored in memory and expire on restart.
-- The three current relays share one operator, network, and failure point.
-- Public exit traffic is disabled on the current relays.
-- Use BNW for testing only; it has no production privacy guarantees.
+Open the [first BNW site](http://aglisfx5b3kn6ajuk5foc3gyf6lvjmy3ypoetqqzk3zkif4fp6caf6xb.bnw/)
+with the BNW client and browser proxy described in [Getting started](docs/GETTING_STARTED.md).
+BNW 0.0.1 is an early release and has not had an independent security audit.
+Do not use it for sensitive information.
 
 ## Before inviting outside relay operators
 
@@ -211,8 +200,6 @@ operators. Its relays have general internet exit traffic disabled.
   `.bnw` address.
 - Do not put private material in GitHub issues, release artifacts, or the
   website directory.
-- Treat traffic as observable by the VPS provider and by a single operator who
-  controls all current relays. Do not send credentials or sensitive data.
 - Check service health and logs with `systemctl status bnw-*` and
   `journalctl -u bnw-directory -u bnw-relay1 -u bnw-relay2 -u bnw-relay3`.
 
