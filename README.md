@@ -1,5 +1,7 @@
 # Blind Network (BNW) 0.0.1
 
+**Website:** [robotixxx.github.io/blind-network](https://robotixxx.github.io/blind-network/)
+
 BNW is an early release of an onion-routing network. It lets a BNW client reach
 sites with `.bnw` addresses through a local SOCKS5 proxy. This release includes
 Windows and Linux command-line clients, a small demo site, and instructions for
