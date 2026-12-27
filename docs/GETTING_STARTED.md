@@ -1,3 +1,9 @@
+---
+title: "Get Started with BNW | Windows, Linux, and Firefox"
+description: "Install the experimental BNW client on Windows or Linux, configure Firefox to use its SOCKS5 proxy, and troubleshoot .bnw website connections."
+permalink: /getting-started/
+---
+
 # Getting started with BNW 0.0.1
 
 BNW 0.0.1 is a command-line client. It runs a local SOCKS5 proxy that your

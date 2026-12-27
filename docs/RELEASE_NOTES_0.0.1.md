@@ -1,3 +1,9 @@
+---
+title: "BNW 0.0.1 Release Notes | Windows and Linux Client"
+description: "See the BNW 0.0.1 release contents, including Windows and Linux client downloads, a SOCKS5 proxy, and setup guides."
+permalink: /release-notes/0.0.1/
+---
+
 # BNW 0.0.1
 
 First public release of the Blind Network client and tutorials.

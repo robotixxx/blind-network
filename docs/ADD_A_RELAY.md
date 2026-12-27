@@ -1,3 +1,9 @@
+---
+title: "Run a BNW Relay on Linux | systemd and Firewall Setup"
+description: "Set up a reachable BNW non-exit relay on Linux with systemd, UFW, and your provider firewall."
+permalink: /add-a-bnw-relay/
+---
+
 # Add a non-exit relay
 
 This guide adds a relay to the shared BNW directory and keeps it running with

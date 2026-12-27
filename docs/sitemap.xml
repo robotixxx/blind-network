@@ -2,7 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://robotixxx.github.io/blind-network/</loc>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-27</lastmod>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://robotixxx.github.io/blind-network/getting-started/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://robotixxx.github.io/blind-network/host-a-bnw-site/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://robotixxx.github.io/blind-network/add-a-bnw-relay/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://robotixxx.github.io/blind-network/release-notes/0.0.1/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
   </url>
 </urlset>

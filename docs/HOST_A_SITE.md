@@ -1,3 +1,9 @@
+---
+title: "Host a .bnw Website | HTML, PHP, and BNW"
+description: "Learn how to host a simple HTML or PHP website at a .bnw address using the BNW client and a local web server."
+permalink: /host-a-bnw-site/
+---
+
 # Host or edit a BNW website
 
 There are two common tasks: edit the shared demo page, or host your own `.bnw`
