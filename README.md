@@ -1,15 +1,37 @@
-# Blind Network (B.N.W)
+# Blind Network (BNW) 0.0.1
 
-Blind Network (B.N.W) is an experimental, Tor-like onion routing network written in Go.
-It builds 3-hop circuits with real X25519 handshakes and layered AES-256-GCM encryption,
-supports exit traffic (HTTP and a local SOCKS5 proxy), and hidden services addressed by
-self-authenticating `.bnw` names derived from Ed25519 keys (similar to `.onion`).
-Relay X25519 handshakes are signed by relay identity keys, hidden-service rendezvous
-handshakes are signed by service identity keys, and AES-GCM layer keys are re-derived
-with HKDF every 1,048,576 cells.
+BNW is an early release of an onion-routing network. It lets a BNW client reach
+sites with `.bnw` addresses through a local SOCKS5 proxy. This release includes
+Windows and Linux command-line clients, a small demo site, and instructions for
+hosting a site or operating a relay.
 
-> ⚠️ Experimental prototype. It is not audited and does not provide Tor's anonymity or
-> security guarantees. Do not rely on it for sensitive traffic.
+> **Security:** BNW 0.0.1 has not had an independent security audit. It does not
+> provide Tor's anonymity or security guarantees. Do not use it for sensitive
+> traffic, accounts, or credentials.
+
+## Download BNW 0.0.1
+
+Open the [BNW 0.0.1 release page](https://github.com/robotixxx/blind-network/releases/tag/v0.0.1).
+
+- **Windows 64-bit:** download `bnw-windows-amd64.zip`, extract it, then double-click
+  `start-proxy.bat`.
+- **Windows 32-bit:** download `bnw-windows-386.zip` instead.
+- **Linux 64-bit PC:** download `bnw-linux-amd64` and follow
+  [Getting started](docs/GETTING_STARTED.md).
+- Other Linux builds and individual Windows executables are listed on the release page.
+
+The Windows package contains the client, the directory's public verification key,
+and a ready-to-run config. It starts a local SOCKS5 proxy on `127.0.0.1:5165`.
+Keep the command window open while browsing. In Firefox, open **Settings → General
+→ Network Settings → Settings**, choose **Manual proxy configuration**, set
+**SOCKS Host** to `127.0.0.1`, port `5165`, choose **SOCKS v5**, and enable **Proxy
+DNS when using SOCKS v5**.
+
+Once the proxy is running, open the first BNW site:
+
+**[http://aglisfx5b3kn6ajuk5foc3gyf6lvjmy3ypoetqqzk3zkif4fp6caf6xb.bnw/](http://aglisfx5b3kn6ajuk5foc3gyf6lvjmy3ypoetqqzk3zkif4fp6caf6xb.bnw/)**
+
+More setup and troubleshooting steps are in [Getting started](docs/GETTING_STARTED.md).
 
 ## Build
 
@@ -25,8 +47,8 @@ supported by the installed Go toolchain, including ARMv5/6/7:
 ./scripts/build-release.sh
 ```
 
-Artifacts and SHA-256 checksums are written to `dist/` (ignored by Git so they
-can be attached to a GitHub release separately).
+Artifacts, Windows zip packages, and SHA-256 checksums are written to `dist/`
+(ignored by Git and attached to the GitHub release).
 
 BNW reads Torrc-style directives from `bnwrc` with `-config bnwrc`. The included
 file sets the local directory, three-hop circuits, SOCKS port `5165`, and service
@@ -155,26 +177,20 @@ hidden-service streams have the additional end-to-end encryption described above
 | `internal/bnwaddr` | `.bnw` address encoding/decoding and verification |
 | `internal/hidden` | Hidden service host and client rendezvous dialer |
 
-## Single-VPS public beta
+## Guides
 
-The `deploy/systemd/` units run one directory and three relays on a single VPS,
-plus HTTP and HTTPS demo listeners and the hidden service. The HTTPS listener
-uses `deploy/vps/https_server.py`, which works with Debian's Python versions and
-loads its certificate and private key from `/var/lib/bnw/data/`. The units run
-under the unprivileged `bnw` account and enable basic systemd sandboxing. See
-`deploy/vps/README.md` for setup and restart steps.
+- [Getting started and browser proxy setup](docs/GETTING_STARTED.md)
+- [Host and edit an HTML or PHP site](docs/HOST_A_SITE.md)
+- [Add a non-exit relay](docs/ADD_A_RELAY.md)
+- [Deploy the initial network to a Debian VPS](deploy/vps/README.md)
 
-Inbound TCP ports `7000` through `7003` must be reachable. The relays use
-`-disable-exit`, so they serve BNW circuits and hidden-service rendezvous without
-offering general-purpose internet exit traffic.
+## Network notes
 
-The client example `bnwrc-vps` uses the directory on `162.35.12.214`; copy that
-VPS's `dir.key.pub` to `data/dir-vps.key.pub` before using the example. Run
-`./bin/bnw proxy -config bnwrc-vps` to connect the local SOCKS5 port to the VPS
-network. All three relay processes share one machine in this beta, so this setup
-is useful for public testing but does not provide independent relay operators.
+The initial BNW network uses one directory and three relays on one VPS. It is
+enough to try `.bnw` sites, but it is not a distributed set of independent
+operators. Its relays have general internet exit traffic disabled.
 
-## Current beta boundary
+## Current limits
 
 - Relays and directory communicate over plain TCP/HTTP. Signatures protect the
   authenticity of relay consensus and service descriptors, but this does not
@@ -182,9 +198,9 @@ is useful for public testing but does not provide independent relay operators.
 - No flow-control (SENDME) or traffic padding yet.
 - The directory is centralized; relay registrations and service descriptors are
   stored in memory and expire on restart.
-- Three relays on one VPS have one operator, network, and failure point. They do
-  not provide meaningful multi-operator anonymity.
-- Use only on trusted networks for experiments.
+- The three current relays share one operator, network, and failure point.
+- Public exit traffic is disabled on the current relays.
+- Use BNW for testing only; it has no production privacy guarantees.
 
 ## Before inviting outside relay operators
 
@@ -197,8 +213,6 @@ is useful for public testing but does not provide independent relay operators.
   website directory.
 - Treat traffic as observable by the VPS provider and by a single operator who
   controls all current relays. Do not send credentials or sensitive data.
-- Use HTTPS for the demo site. Its current self-signed certificate is only for
-  testing and browsers will not trust it automatically.
 - Check service health and logs with `systemctl status bnw-*` and
   `journalctl -u bnw-directory -u bnw-relay1 -u bnw-relay2 -u bnw-relay3`.
 

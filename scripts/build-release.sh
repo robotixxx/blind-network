@@ -25,5 +25,6 @@ build_target linux arm bnw-linux-armv5 GOARM=5
 build_target linux arm bnw-linux-armv6 GOARM=6
 build_target linux arm bnw-linux-armv7 GOARM=7
 
+python3 scripts/package-windows.py
 sha256sum dist/bnw-* > dist/SHA256SUMS
-printf '\nRelease binaries and checksums are in dist/.\n'
+printf '\nRelease binaries, Windows packages, and checksums are in dist/.\n'
