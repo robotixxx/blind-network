@@ -1,0 +1,7 @@
+# Client settings for the single-VPS public BNW beta.
+# The matching signed directory public key is copied into data/dir-vps.key.pub.
+DirectoryURL http://162.35.12.214:7000
+DirectoryPublicKey data/dir-vps.key.pub
+CircuitHops 3
+SocksPort 127.0.0.1:5165
+UseTor off

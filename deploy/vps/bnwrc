@@ -1,0 +1,10 @@
+# BNW hidden-service configuration for the single-VPS beta.
+DirectoryURL http://127.0.0.1:7000
+DirectoryPublicKey /var/lib/bnw/data/dir.key.pub
+CircuitHops 3
+ServiceIdentity /var/lib/bnw/data/site.key
+ServiceTarget 127.0.0.1:1565
+IntroductionPoints 2
+ServicePort 80 127.0.0.1:1565
+ServicePort 443 127.0.0.1:8443
+UseTor off

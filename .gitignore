@@ -1,0 +1,10 @@
+/bin/
+/dist/
+/data/
+*.key
+*.pem
+*.crt
+.env
+.env.*
+coverage.out
+*.prof

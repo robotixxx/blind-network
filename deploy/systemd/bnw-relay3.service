@@ -1,0 +1,29 @@
+[Unit]
+Description=Blind Network relay 3
+After=bnw-directory.service
+Requires=bnw-directory.service
+
+[Service]
+Type=simple
+User=bnw
+Group=bnw
+WorkingDirectory=/var/lib/bnw
+ExecStart=/opt/bnw/bin/bnw relay -nick relay3 -listen 0.0.0.0:7003 -advertise 162.35.12.214:7003 -dir http://127.0.0.1:7000 -dir-pub /var/lib/bnw/data/dir.key.pub -identity /var/lib/bnw/data/relay3.key -disable-exit
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+UMask=0077
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/bnw/data
+
+[Install]
+WantedBy=multi-user.target

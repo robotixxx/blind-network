@@ -1,0 +1,29 @@
+[Unit]
+Description=Blind Network first hidden website
+After=bnw-directory.service bnw-relay1.service bnw-relay2.service bnw-relay3.service bnw-website.service bnw-https-website.service
+Requires=bnw-directory.service bnw-relay1.service bnw-relay2.service bnw-relay3.service bnw-website.service bnw-https-website.service
+
+[Service]
+Type=simple
+User=bnw
+Group=bnw
+WorkingDirectory=/var/lib/bnw
+ExecStart=/opt/bnw/bin/bnw serve -config /etc/bnw/bnwrc -identity /var/lib/bnw/data/site.key
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+UMask=0077
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/bnw/data
+
+[Install]
+WantedBy=multi-user.target

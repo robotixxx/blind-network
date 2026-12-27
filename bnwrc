@@ -1,0 +1,25 @@
+# BNW defaults. Command-line flags override values from this file.
+DirectoryListen 127.0.0.1:7000
+DirectoryKey data/dir.key
+DirectoryURL http://127.0.0.1:7000
+DirectoryPublicKey data/dir.key.pub
+
+CircuitHops 3
+SocksPort 127.0.0.1:5165
+
+# Optional extra Tor transport for BNW clients and hidden services.
+# Keep off by default. Set on only if a local Tor SOCKS5 proxy is running.
+UseTor off
+TorSocksPort 127.0.0.1:9150
+
+# Defaults for one relay process. Override these flags for each relay instance.
+RelayNickname relay
+RelayListen 127.0.0.1:7001
+RelayAdvertise 127.0.0.1:7001
+RelayIdentity data/relay.key
+
+ServiceIdentity data/service.key
+ServiceTarget 127.0.0.1:1565
+IntroductionPoints 2
+ServicePort 80 127.0.0.1:1565
+ServicePort 443 127.0.0.1:8443
