@@ -18,20 +18,17 @@ and the matching network config. No installer or admin rights are needed.
 
 ## Linux (64-bit PC)
 
-Download the client, config, and public key into one directory:
+Install the client, verify its checksum, download its public config, and start
+the proxy with one command:
 
 ```sh
-mkdir -p ~/bnw/data
-cd ~/bnw
-curl -fL https://github.com/robotixxx/blind-network/releases/download/v0.0.1/bnw-linux-amd64 -o bnw
-curl -fL https://raw.githubusercontent.com/robotixxx/blind-network/main/bnwrc-vps -o bnwrc-vps
-curl -fL https://raw.githubusercontent.com/robotixxx/blind-network/main/deploy/vps/dir-vps.key.pub -o data/dir-vps.key.pub
-chmod 0755 bnw
-chmod 0644 bnwrc-vps data/dir-vps.key.pub
-./bnw proxy -config bnwrc-vps
+curl -fsSL https://github.com/robotixxx/blind-network/releases/download/v0.0.1/install-linux.sh | sh -s -- --run
 ```
 
 Keep the terminal open while browsing. The proxy listens at `127.0.0.1:5165`.
+For other supported Linux architectures, use the same command; the installer
+selects the matching release build. To install without starting the proxy,
+remove `--run`.
 
 ## Configure Firefox
 
