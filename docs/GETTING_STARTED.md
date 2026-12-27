@@ -18,17 +18,35 @@ and the matching network config. No installer or admin rights are needed.
 
 ## Linux (64-bit PC)
 
-Install the client, verify its checksum, download its public config, and start
-the proxy with one command:
+Install the client, verify its checksum, configure a systemd service, and start
+the proxy with one command. The script asks for sudo access to install the
+service; BNW itself runs as your normal user:
+
+```sh
+curl -fsSL https://github.com/robotixxx/blind-network/releases/download/v0.0.1/install-linux.sh | sh -s -- --service
+```
+
+The proxy listens at `127.0.0.1:5165` and starts automatically at boot. Check or
+control it with:
+
+```sh
+sudo systemctl status "bnw-proxy@$(id -un).service"
+sudo systemctl restart "bnw-proxy@$(id -un).service"
+sudo systemctl stop "bnw-proxy@$(id -un).service"
+sudo systemctl start "bnw-proxy@$(id -un).service"
+```
+
+Follow its logs with `sudo journalctl -u "bnw-proxy@$(id -un).service" -f`.
+On a system without systemd, start the proxy in the current terminal instead:
 
 ```sh
 curl -fsSL https://github.com/robotixxx/blind-network/releases/download/v0.0.1/install-linux.sh | sh -s -- --run
 ```
 
-Keep the terminal open while browsing. The proxy listens at `127.0.0.1:5165`.
+Keep that terminal open while browsing. The proxy listens at `127.0.0.1:5165`.
 For other supported Linux architectures, use the same command; the installer
 selects the matching release build. To install without starting the proxy,
-remove `--run`.
+remove `--service`.
 
 ## Configure Firefox
 

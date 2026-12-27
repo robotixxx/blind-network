@@ -16,7 +16,7 @@ Open the [BNW 0.0.1 release page](https://github.com/robotixxx/blind-network/rel
 - **Windows 64-bit:** download `bnw-windows-amd64.zip`, extract it, then double-click
   `start-proxy.bat`.
 - **Windows 32-bit:** download `bnw-windows-386.zip` instead.
-- **Linux:** run the one-line installer in
+- **Linux:** run the one-line service installer in
   [Getting started](docs/GETTING_STARTED.md).
 - Other Linux builds and individual Windows executables are listed on the release page.
 

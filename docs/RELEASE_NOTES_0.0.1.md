@@ -6,7 +6,7 @@ First public release of the Blind Network client and tutorials.
 
 - Windows 64-bit and 32-bit client executables and ready-to-run zip packages.
 - Linux client builds for amd64, 386, ARM, MIPS, PowerPC, RISC-V, s390x, and loong64.
-- One-line Linux installer with SHA-256 verification and optional proxy startup.
+- One-line Linux installer with SHA-256 verification and a systemd service.
 - A local SOCKS5 proxy for opening `.bnw` sites.
 - Guides for Windows setup, Linux setup, HTML/PHP sites, and non-exit relays.
 - SHA-256 checksums for the downloadable assets.

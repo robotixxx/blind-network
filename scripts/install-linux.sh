@@ -4,6 +4,16 @@ set -eu
 version=v0.0.1
 release="https://github.com/robotixxx/blind-network/releases/download/$version"
 raw="https://raw.githubusercontent.com/robotixxx/blind-network/$version"
+mode=${1:-}
+
+case "$mode" in
+  ''|--run|--service) ;;
+  *) echo 'Usage: install-linux.sh [--run|--service]' >&2; exit 2 ;;
+esac
+if [ "$(id -u)" -eq 0 ]; then
+  echo 'Run this installer as your normal user, without sudo.' >&2
+  exit 1
+fi
 
 case "$(uname -m)" in
   x86_64|amd64) asset_arch=amd64 ;;
@@ -52,6 +62,7 @@ fi
 
 download "$raw/bnwrc-vps" "$tmpdir/bnwrc-vps"
 download "$raw/deploy/vps/dir-vps.key.pub" "$tmpdir/dir-vps.key.pub"
+download "$release/bnw-proxy@.service" "$tmpdir/bnw-proxy@.service"
 if [ "$(wc -c < "$tmpdir/dir-vps.key.pub")" -ne 32 ]; then
   echo 'Downloaded directory public key has an invalid size.' >&2
   exit 1
@@ -81,9 +92,20 @@ esac
 
 if [ "${1:-}" = "--run" ]; then
   exec "$bin_dir/bnw" proxy -config bnwrc-vps
-elif [ "$#" -gt 0 ]; then
-  echo 'Usage: install-linux.sh [--run]' >&2
-  exit 2
+elif [ "$mode" = "--service" ]; then
+  if ! command -v systemctl >/dev/null 2>&1 || ! command -v sudo >/dev/null 2>&1; then
+    echo 'systemd and sudo are required for --service.' >&2
+    echo 'Use --run to start the proxy in the current terminal instead.' >&2
+    exit 1
+  fi
+  service_name="bnw-proxy@$(id -un).service"
+  sudo -v
+  sudo install -m 0644 "$tmpdir/bnw-proxy@.service" /etc/systemd/system/bnw-proxy@.service
+  sudo systemctl daemon-reload
+  sudo systemctl enable --now "$service_name"
+  echo "BNW proxy is running as a system service for $(id -un) and will start at boot."
+  echo "Check it with: sudo systemctl status $service_name"
 else
   echo 'Start the local proxy with: ~/.local/bin/bnw proxy -config bnwrc-vps'
+  echo 'Or install and start it as a systemd user service with: install-linux.sh --service'
 fi
