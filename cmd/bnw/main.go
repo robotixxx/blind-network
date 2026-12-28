@@ -57,7 +57,8 @@ func usage() {
 Usage:
   bnw dir   [-listen 127.0.0.1:7000] [-key data/dir.key]
   bnw relay [-nick NAME] [-listen 127.0.0.1:7001] [-advertise host:port]
-            [-dir http://127.0.0.1:7000] [-dir-pub data/dir.key.pub] [-identity data/relay.key] [-disable-exit]
+            [-dir http://127.0.0.1:7000] [-dir-pub data/dir.key.pub] [-identity data/relay.key]
+            [-tor-socks 127.0.0.1:9150] [-disable-exit]
   bnw fetch [-dir http://127.0.0.1:7000] [-dir-pub data/dir.key.pub] [-hops 3] <url>
   bnw proxy [-listen 127.0.0.1:5165] [-dir http://127.0.0.1:7000]
             [-dir-pub data/dir.key.pub] [-hops 3]
@@ -255,6 +256,11 @@ func runRelay(args []string) error {
 	dirURL := fs.String("dir", cfg.get("DirectoryURL", "http://127.0.0.1:7000"), "directory base URL")
 	dirPubPath := fs.String("dir-pub", cfg.get("DirectoryPublicKey", "data/dir.key.pub"), "directory public key file")
 	idPath := fs.String("identity", cfg.get("RelayIdentity", "data/relay.key"), "relay Ed25519 identity key file")
+	torProxyDefault, err := cfg.torProxy()
+	if err != nil {
+		return err
+	}
+	torProxy := fs.String("tor-socks", torProxyDefault, "optional SOCKS5 proxy for outbound relay links")
 	disableExitDefault, err := cfg.getBool("DisableExit", false)
 	if err != nil {
 		return err
@@ -278,6 +284,7 @@ func runRelay(args []string) error {
 		DirURL:      *dirURL,
 		DirPub:      dirPub,
 		Identity:    id,
+		TorProxy:    *torProxy,
 		DisableExit: *disableExit,
 	})
 	if err != nil {

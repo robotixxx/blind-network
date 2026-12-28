@@ -3,6 +3,7 @@
 package relay
 
 import (
+	"context"
 	"crypto/ed25519"
 	"crypto/rand"
 	"encoding/binary"
@@ -14,6 +15,7 @@ import (
 	"sync"
 	"time"
 
+	"bnw/internal/client"
 	"bnw/internal/cryptoutil"
 	"bnw/internal/directory"
 	"bnw/internal/protocol"
@@ -27,6 +29,7 @@ type Config struct {
 	DirURL      string
 	DirPub      ed25519.PublicKey
 	Identity    ed25519.PrivateKey
+	TorProxy    string // optional local SOCKS5 proxy for relay-to-relay links
 	DisableExit bool // reject ordinary RelayBegin requests while keeping rendezvous circuits usable
 	Logf        func(format string, args ...any)
 }
@@ -599,7 +602,13 @@ func (c *circuit) handleExtend(data []byte) error {
 // dialAndCreate opens a dedicated TCP link to addr and sends CREATE.
 // It reads CREATED synchronously before the link's read loop is started.
 func (r *Relay) dialAndCreate(addr string, peerPub []byte) (*connState, uint32, []byte, error) {
-	conn, err := net.DialTimeout("tcp", addr, 5*time.Second)
+	var conn net.Conn
+	var err error
+	if r.cfg.TorProxy != "" {
+		conn, err = client.DialViaSOCKS5(context.Background(), r.cfg.TorProxy, addr)
+	} else {
+		conn, err = net.DialTimeout("tcp", addr, 5*time.Second)
+	}
 	if err != nil {
 		return nil, 0, nil, fmt.Errorf("dial %s: %w", addr, err)
 	}

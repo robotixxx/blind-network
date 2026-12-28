@@ -53,7 +53,7 @@ func New(cfg Config) (*Client, error) {
 			Timeout: 10 * time.Second,
 			Transport: &http.Transport{
 				DialContext: func(ctx context.Context, network, addr string) (net.Conn, error) {
-					return dialViaSOCKS5(ctx, cfg.TorProxy, addr)
+					return DialViaSOCKS5(ctx, cfg.TorProxy, addr)
 				},
 			},
 		}

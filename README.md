@@ -73,11 +73,14 @@ BNW reads Torrc-style directives from `bnwrc` with `-config bnwrc`. The included
 file sets the local directory, three-hop circuits, SOCKS port `5165`, and service
 target port `1565`. Command-line options override config values.
 
-`UseTor off` is the default. Set it to `on` to send BNW client and hidden-service
-directory requests and first-relay connections through the local Tor SOCKS5 proxy
-configured by `TorSocksPort` (sample: `127.0.0.1:9150`). This needs a running Tor
-client and publicly reachable BNW relays; Tor cannot reach the local demo relays
-bound to `127.0.0.1`.
+`UseTor off` is the default. For client and hidden-service commands, set it to
+`on` to send directory requests and first-relay connections through the local Tor
+SOCKS5 proxy configured by `TorSocksPort` (sample: `127.0.0.1:9150`). A relay can
+also route its outbound relay-to-relay links through a local Tor SOCKS5 proxy by
+passing `-tor-socks 127.0.0.1:9150` to `bnw relay`. Tor must be running on that
+machine, and the target relay port must be allowed by the chosen Tor exit. This
+does not turn Tor relays into BNW relays or hide the relay's advertised public
+address. Keep Tor's SOCKS listener bound to localhost.
 
 ## Run a local network
 

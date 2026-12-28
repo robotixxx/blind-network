@@ -105,6 +105,21 @@ Follow its logs with:
 sudo journalctl -u bnw-relay-yourname.service -f
 ```
 
+## Optional Tor transport for relay links
+
+If a Tor client is running on the relay machine with a local SOCKS5 listener at
+`127.0.0.1:9150`, add this option to the service's `ExecStart` line:
+
+```text
+-tor-socks 127.0.0.1:9150
+```
+
+Add `After=tor@default.service` under `[Unit]` so the relay starts after Tor.
+Keep the SOCKS port bound to localhost; do not open it in the firewall. Tor
+routes the relay's outbound links, but the advertised BNW address remains
+public. Some Tor exits may refuse the relay port, so check the BNW relay logs
+and test circuit building after enabling this option.
+
 The relay creates its identity key on first start. Keep
 `/var/lib/bnw/data/relay-yourname.key` private and reuse it after restarts.
 Check the directory's signed relay list to confirm that the new nickname

@@ -11,9 +11,9 @@ import (
 	"time"
 )
 
-// dialViaSOCKS5 connects to target through a local no-auth SOCKS5 proxy.
+// DialViaSOCKS5 connects to target through a local no-auth SOCKS5 proxy.
 // Domain names are sent to the proxy for remote resolution.
-func dialViaSOCKS5(ctx context.Context, proxyAddr, target string) (net.Conn, error) {
+func DialViaSOCKS5(ctx context.Context, proxyAddr, target string) (net.Conn, error) {
 	d := net.Dialer{Timeout: 10 * time.Second}
 	conn, err := d.DialContext(ctx, "tcp", proxyAddr)
 	if err != nil {

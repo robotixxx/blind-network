@@ -82,7 +82,7 @@ func newCircuit(hops []directory.RelayDescriptor, torProxy string) (*Circuit, er
 	var conn net.Conn
 	var err error
 	if torProxy != "" {
-		conn, err = dialViaSOCKS5(context.Background(), torProxy, hops[0].Address)
+		conn, err = DialViaSOCKS5(context.Background(), torProxy, hops[0].Address)
 	} else {
 		conn, err = net.DialTimeout("tcp", hops[0].Address, 10*time.Second)
 	}
