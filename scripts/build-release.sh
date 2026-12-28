@@ -2,7 +2,7 @@
 set -eu
 
 mkdir -p dist
-rm -f dist/bnw-* dist/SHA256SUMS
+rm -f dist/bnw-* dist/install-linux.sh dist/SHA256SUMS
 
 build_target() {
 	goos=$1
@@ -26,5 +26,9 @@ build_target linux arm bnw-linux-armv6 GOARM=6
 build_target linux arm bnw-linux-armv7 GOARM=7
 
 python3 scripts/package-windows.py
-sha256sum dist/bnw-* > dist/SHA256SUMS
+cp scripts/install-linux.sh dist/install-linux.sh
+cp deploy/systemd/bnw-proxy@.service dist/bnw-proxy@.service
+chmod 0755 dist/install-linux.sh
+chmod 0644 dist/bnw-proxy@.service
+sha256sum dist/bnw-* dist/install-linux.sh > dist/SHA256SUMS
 printf '\nRelease binaries, Windows packages, and checksums are in dist/.\n'
