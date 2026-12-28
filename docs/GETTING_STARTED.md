@@ -1,18 +1,18 @@
 ---
-title: "Get Started with BNW | Windows, Linux, and Firefox"
-description: "Install the experimental BNW client on Windows or Linux, configure Firefox to use its SOCKS5 proxy, and troubleshoot .bnw website connections."
+title: "Get Started with BNW 0.0.2 | Windows, Linux, and Firefox"
+description: "Install BNW 0.0.2 on Windows or Linux, configure Firefox to use its SOCKS5 proxy, and troubleshoot .bnw website connections."
 permalink: /getting-started/
 ---
 
-# Getting started with BNW 0.0.1
+# Getting started with BNW 0.0.2
 
-BNW 0.0.1 is a command-line client. It runs a local SOCKS5 proxy that your
+BNW 0.0.2 is a command-line client. It runs a local SOCKS5 proxy that your
 browser can use to open `.bnw` sites. The current shared network is set up for
 `.bnw` sites; its relays do not provide general internet exits.
 
 ## Windows
 
-1. Open the [v0.0.1 release](https://github.com/robotixxx/blind-network/releases/tag/v0.0.1).
+1. Open the [v0.0.2 release](https://github.com/robotixxx/blind-network/releases/tag/v0.0.2).
 2. Download `bnw-windows-amd64.zip` for 64-bit Windows or
    `bnw-windows-386.zip` for 32-bit Windows.
 3. Extract the zip somewhere you can write, such as `C:\BNW`.
@@ -30,13 +30,13 @@ its SHA-256 checksum, and installs it for your user. Start the proxy in the
 current terminal with:
 
 ```sh
-curl -fsSL https://github.com/robotixxx/blind-network/releases/download/v0.0.1/install-linux.sh | sh -s -- --run
+curl -fsSL https://github.com/robotixxx/blind-network/releases/download/v0.0.2/install-linux.sh | sh -s -- --run
 ```
 
 If `curl` is not installed but `wget` is, use:
 
 ```sh
-wget -qO- https://github.com/robotixxx/blind-network/releases/download/v0.0.1/install-linux.sh | sh -s -- --run
+wget -qO- https://github.com/robotixxx/blind-network/releases/download/v0.0.2/install-linux.sh | sh -s -- --run
 ```
 
 The proxy listens at `127.0.0.1:5165`; leave the terminal open while browsing.

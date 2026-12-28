@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-version=v0.0.1
+version=v0.0.2
 release="https://github.com/robotixxx/blind-network/releases/download/$version"
 raw="https://raw.githubusercontent.com/robotixxx/blind-network/$version"
 mode=${1:-}
@@ -100,7 +100,7 @@ exec "$bnw_home/bnw-bin" "$@"
 WRAPPER
 chmod 0755 "$bin_dir/bnw"
 
-echo "Installed BNW 0.0.1 ($asset_arch) under $data_dir."
+echo "Installed BNW 0.0.2 ($asset_arch) under $data_dir."
 case ":$PATH:" in
   *":$bin_dir:"*) ;;
   *) echo "Add $bin_dir to PATH to run 'bnw' by name." ;;

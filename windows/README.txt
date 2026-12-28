@@ -1,4 +1,4 @@
-Blind Network 0.0.1 for Windows
+Blind Network 0.0.2 for Windows
 
 1. Extract this complete zip package to a folder such as C:\BNW.
 2. Double-click start-proxy.bat and keep its command window open.
@@ -10,7 +10,7 @@ Blind Network 0.0.1 for Windows
    http://aglisfx5b3kn6ajuk5foc3gyf6lvjmy3ypoetqqzk3zkif4fp6caf6xb.bnw/
 
 The shared BNW network currently serves .bnw sites. Its relays do not provide
-general internet exit traffic. BNW 0.0.1 is an early, unaudited release; do not
+general internet exit traffic. BNW 0.0.2 is experimental and unaudited; do not
 use it for sensitive information.
 
 To stop the proxy, press Ctrl+C in the command window and switch Firefox back

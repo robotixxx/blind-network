@@ -1,19 +1,19 @@
-# Blind Network (BNW) 0.0.1
+# Blind Network (BNW) 0.0.2
 
 **Website:** [robotixxx.github.io/blind-network](https://robotixxx.github.io/blind-network/)
 
-BNW is an early release of an onion-routing network. It lets a BNW client reach
+BNW is an experimental onion-routing network. It lets a BNW client reach
 sites with `.bnw` addresses through a local SOCKS5 proxy. This release includes
 Windows and Linux command-line clients, a small demo site, and instructions for
 hosting a site or operating a relay.
 
-> **Security:** BNW 0.0.1 has not had an independent security audit. It does not
+> **Security:** BNW 0.0.2 has not had an independent security audit. It does not
 > provide Tor's anonymity or security guarantees. Do not use it for sensitive
 > traffic, accounts, or credentials.
 
-## Download BNW 0.0.1
+## Download BNW 0.0.2
 
-Open the [BNW 0.0.1 release page](https://github.com/robotixxx/blind-network/releases/tag/v0.0.1).
+Open the [BNW 0.0.2 release page](https://github.com/robotixxx/blind-network/releases/tag/v0.0.2).
 
 - **Windows 64-bit:** download `bnw-windows-amd64.zip`, extract it, then double-click
   `start-proxy.bat`.
@@ -23,20 +23,15 @@ Open the [BNW 0.0.1 release page](https://github.com/robotixxx/blind-network/rel
   manager:
 
   ```sh
-  curl -fsSL https://github.com/robotixxx/blind-network/releases/download/v0.0.1/install-linux.sh | sh -s -- --run
+  curl -fsSL https://github.com/robotixxx/blind-network/releases/download/v0.0.2/install-linux.sh | sh -s -- --run
   ```
 
   If your distro has `wget` instead of `curl`:
 
   ```sh
-  wget -qO- https://github.com/robotixxx/blind-network/releases/download/v0.0.1/install-linux.sh | sh -s -- --run
+  wget -qO- https://github.com/robotixxx/blind-network/releases/download/v0.0.2/install-linux.sh | sh -s -- --run
   ```
 
-  If you use `wget` instead:
-
-  ```sh
-  wget -qO- https://github.com/robotixxx/blind-network/releases/download/v0.0.1/install-linux.sh | sh -s -- --run
-  ```
 - Other Linux builds and individual Windows executables are listed on the release page.
 
 The Windows package contains the client, the directory's public verification key,
@@ -210,7 +205,7 @@ hidden-service streams have the additional end-to-end encryption described above
 
 Open the [first BNW site](http://aglisfx5b3kn6ajuk5foc3gyf6lvjmy3ypoetqqzk3zkif4fp6caf6xb.bnw/)
 with the BNW client and browser proxy described in [Getting started](docs/GETTING_STARTED.md).
-BNW 0.0.1 is an early release and has not had an independent security audit.
+BNW 0.0.2 is experimental and has not had an independent security audit.
 Do not use it for sensitive information.
 
 ## Before inviting outside relay operators
