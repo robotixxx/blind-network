@@ -9,29 +9,139 @@ import (
 	"log"
 	"net"
 	"net/http"
+	"os"
+	"path/filepath"
 	"sort"
+	"strings"
 	"sync"
 	"time"
 )
 
 // Server is the directory authority HTTP service.
 type Server struct {
-	priv ed25519.PrivateKey
+	priv      ed25519.PrivateKey
+	statePath string
 
-	mu       sync.RWMutex
-	relays   map[string]RelayDescriptor // key: base64(ed25519 pub)
-	services map[string]*ServiceDescriptor
-	logf     func(format string, args ...any)
+	mu        sync.RWMutex
+	relays    map[string]RelayDescriptor // key: base64(ed25519 pub)
+	relaySigs map[string][]byte
+	services  map[string]*ServiceDescriptor
+	logf      func(format string, args ...any)
+}
+
+type persistedState struct {
+	Version  int                 `json:"version"`
+	Relays   []SignedDescriptor  `json:"relays"`
+	Services []ServiceDescriptor `json:"services"`
 }
 
 // NewServer creates a directory server with the given Ed25519 signing key.
 func NewServer(priv ed25519.PrivateKey) *Server {
 	return &Server{
-		priv:     priv,
-		relays:   make(map[string]RelayDescriptor),
-		services: make(map[string]*ServiceDescriptor),
-		logf:     log.Printf,
+		priv:      priv,
+		relays:    make(map[string]RelayDescriptor),
+		relaySigs: make(map[string][]byte),
+		services:  make(map[string]*ServiceDescriptor),
+		logf:      log.Printf,
 	}
+}
+
+// NewPersistentServer loads saved records and persists each accepted update.
+func NewPersistentServer(priv ed25519.PrivateKey, path string) (*Server, error) {
+	if path == "" {
+		return nil, errors.New("directory: state path is required")
+	}
+	s := NewServer(priv)
+	s.statePath = path
+	data, err := os.ReadFile(path)
+	if errors.Is(err, os.ErrNotExist) {
+		return s, nil
+	}
+	if err != nil {
+		return nil, fmt.Errorf("directory: read state: %w", err)
+	}
+	if len(data) > 16<<20 {
+		return nil, errors.New("directory: state file exceeds 16 MiB")
+	}
+	var state persistedState
+	if err := json.Unmarshal(data, &state); err != nil {
+		return nil, fmt.Errorf("directory: decode state: %w", err)
+	}
+	if state.Version != 1 {
+		return nil, fmt.Errorf("directory: unsupported state version %d", state.Version)
+	}
+	for _, sd := range state.Relays {
+		if err := sd.Verify(); err != nil {
+			return nil, fmt.Errorf("directory: invalid saved relay: %w", err)
+		}
+		if _, _, err := net.SplitHostPort(sd.Descriptor.Address); err != nil {
+			return nil, fmt.Errorf("directory: invalid saved relay address: %w", err)
+		}
+		key := base64.StdEncoding.EncodeToString(sd.Descriptor.Ed25519)
+		s.relays[key] = sd.Descriptor
+		s.relaySigs[key] = append([]byte(nil), sd.Signature...)
+	}
+	for i := range state.Services {
+		d := state.Services[i]
+		if err := d.Verify(); err != nil {
+			return nil, fmt.Errorf("directory: invalid saved service descriptor: %w", err)
+		}
+		s.services[strings.ToLower(d.Address)] = &d
+	}
+	return s, nil
+}
+
+// persistLocked writes a full snapshot with an atomic rename. s.mu must be held.
+func (s *Server) persistLocked() error {
+	if s.statePath == "" {
+		return nil
+	}
+	state := persistedState{Version: 1, Relays: make([]SignedDescriptor, 0, len(s.relays)), Services: make([]ServiceDescriptor, 0, len(s.services))}
+	for key, d := range s.relays {
+		state.Relays = append(state.Relays, SignedDescriptor{Descriptor: d, Signature: append([]byte(nil), s.relaySigs[key]...)})
+	}
+	for _, d := range s.services {
+		state.Services = append(state.Services, *d)
+	}
+	sort.Slice(state.Relays, func(i, j int) bool { return state.Relays[i].Descriptor.Nickname < state.Relays[j].Descriptor.Nickname })
+	sort.Slice(state.Services, func(i, j int) bool { return state.Services[i].Address < state.Services[j].Address })
+	data, err := json.MarshalIndent(state, "", "  ")
+	if err != nil {
+		return err
+	}
+	dir := filepath.Dir(s.statePath)
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		return fmt.Errorf("directory: create state directory: %w", err)
+	}
+	f, err := os.CreateTemp(dir, ".bnw-directory-state-*")
+	if err != nil {
+		return fmt.Errorf("directory: create state file: %w", err)
+	}
+	name := f.Name()
+	defer os.Remove(name)
+	if err := f.Chmod(0o600); err != nil {
+		_ = f.Close()
+		return err
+	}
+	if _, err := f.Write(data); err != nil {
+		_ = f.Close()
+		return err
+	}
+	if err := f.Sync(); err != nil {
+		_ = f.Close()
+		return err
+	}
+	if err := f.Close(); err != nil {
+		return err
+	}
+	if err := os.Rename(name, s.statePath); err != nil {
+		return fmt.Errorf("directory: replace state file: %w", err)
+	}
+	if d, err := os.Open(dir); err == nil {
+		_ = d.Sync()
+		_ = d.Close()
+	}
+	return nil
 }
 
 // Handler returns the HTTP routes of the directory.
@@ -61,14 +171,25 @@ func (s *Server) handleRegister(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "bad address: "+err.Error(), http.StatusBadRequest)
 		return
 	}
-	if sd.Descriptor.Published == 0 {
-		sd.Descriptor.Published = time.Now().Unix()
-	}
 	key := base64.StdEncoding.EncodeToString(sd.Descriptor.Ed25519)
 
 	s.mu.Lock()
-	_, existed := s.relays[key]
+	previous, existed := s.relays[key]
+	previousSig := s.relaySigs[key]
 	s.relays[key] = sd.Descriptor
+	s.relaySigs[key] = append([]byte(nil), sd.Signature...)
+	if err := s.persistLocked(); err != nil {
+		if existed {
+			s.relays[key] = previous
+			s.relaySigs[key] = previousSig
+		} else {
+			delete(s.relays, key)
+			delete(s.relaySigs, key)
+		}
+		s.mu.Unlock()
+		http.Error(w, "could not save directory state", http.StatusInternalServerError)
+		return
+	}
 	s.mu.Unlock()
 
 	if !existed {

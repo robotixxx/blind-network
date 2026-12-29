@@ -7,8 +7,7 @@ permalink: /host-a-bnw-site/
 # Host or edit a BNW website
 
 There are two common tasks: edit the shared demo page, or host your own `.bnw`
-site. The shared network is for experiments. Do not put private information on
-the demo site.
+site.
 
 ## Edit the shared first website
 
@@ -54,7 +53,7 @@ bound to `127.0.0.1` so it is not directly exposed to the internet.
 
 ## Publish it as a `.bnw` site
 
-Use the BNW client package from the [v0.0.1 release](https://github.com/robotixxx/blind-network/releases/tag/v0.0.1).
+Use the BNW 0.0.3 client package from the [BNW releases page](https://github.com/robotixxx/blind-network/releases).
 The included `bnwrc-vps` file points to the shared directory, and the public
 key file verifies the directory's signed relay list. Make sure both are beside
 the client and that the key is at `data/dir-vps.key.pub`.

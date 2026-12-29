@@ -17,6 +17,7 @@ var configKeys = map[string]bool{
 	"directorykey":       true,
 	"directoryurl":       true,
 	"directorypublickey": true,
+	"directorystate":     true,
 	"circuithops":        true,
 	"socksport":          true,
 	"relaynickname":      true,

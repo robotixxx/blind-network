@@ -1,6 +1,7 @@
 # BNW defaults. Command-line flags override values from this file.
 DirectoryListen 127.0.0.1:7000
 DirectoryKey data/dir.key
+DirectoryState data/directory-state.json
 DirectoryURL http://127.0.0.1:7000
 DirectoryPublicKey data/dir.key.pub
 

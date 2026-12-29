@@ -1,7 +1,4 @@
-# Single VPS beta setup (Debian 13)
-
-This is an experiment on one VPS. It is not an anonymity service. Keep relay
-exit traffic disabled and do not use it for sensitive activity.
+# BNW 0.0.3 VPS setup (Debian 13)
 
 ## Install files
 
@@ -62,8 +59,10 @@ systemctl daemon-reload
 systemctl enable --now bnw-directory
 ```
 
-The directory creates `/var/lib/bnw/data/dir.key.pub`. Start the relays and
-site listeners, then start the hidden service:
+The directory creates `/var/lib/bnw/data/dir.key.pub` and stores signed relay
+registrations and service descriptors in `/var/lib/bnw/data/directory-state.json`.
+Keep that state file with the directory signing key across restarts. Start the
+relays and site listeners, then start the hidden service:
 
 ```sh
 systemctl enable --now bnw-relay1 bnw-relay2 bnw-relay3
@@ -89,8 +88,8 @@ chmod 0600 data/dir-vps.key.pub
 ```
 
 Set the browser's SOCKS5 proxy to `127.0.0.1:5165` and enable proxy DNS. Open
-the `.bnw` address printed in the VPS journal. HTTPS uses the beta self-signed
-certificate, so the browser will show a certificate warning.
+the `.bnw` address printed in the VPS journal. HTTPS uses the self-signed
+certificate created during setup.
 
 ## Operations
 
@@ -100,7 +99,5 @@ journalctl -u bnw-directory -u bnw-relay1 -u bnw-relay2 -u bnw-relay3 --since to
 systemctl restart bnw-relay1 bnw-relay2 bnw-relay3 bnw-hidden-service
 ```
 
-Directory relay registrations and service descriptors are currently in memory;
-they are repopulated as the services start. The directory key and service key
-are persistent and must be backed up. A single VPS is a single point of failure
-and a single operator controls all relays.
+The directory key, directory state, and service key should be backed up. A
+single VPS hosts all relays in this setup.

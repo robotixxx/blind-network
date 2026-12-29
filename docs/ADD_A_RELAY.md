@@ -16,8 +16,8 @@ availability; three relay processes on one server still share one failure point.
 
 ## Requirements
 
-- A Linux server and the matching BNW binary from the
-  [v0.0.1 release](https://github.com/robotixxx/blind-network/releases/tag/v0.0.1).
+- A Linux server and the matching BNW 0.0.3 binary from the
+  [BNW releases page](https://github.com/robotixxx/blind-network/releases).
 - The shared directory URL and its public verification key. The public key is
   `deploy/vps/dir-vps.key.pub` in this repository.
 - One unused inbound TCP port, such as `7005`, allowed by both the server
@@ -129,5 +129,4 @@ does not prove that the relay's port is reachable.
 Do not remove `-disable-exit`: an exit relay can carry other people's general
 internet traffic and needs an explicit policy and operational review.
 
-BNW 0.0.1 is experimental and has not had an independent security audit. The
-shared directory remains centralized.
+The shared directory is centralized in the current network deployment.

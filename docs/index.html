@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Blind Network (BNW) 0.0.2 | .bnw Client for Windows and Linux</title>
-  <meta name="description" content="Download the experimental BNW client for Windows or Linux, set up its local SOCKS5 proxy, and open .bnw websites in Firefox.">
+  <title>Blind Network (BNW) 0.0.3 | .bnw Client for Windows and Linux</title>
+  <meta name="description" content="Get the BNW 0.0.3 client for Windows or Linux, set up its local SOCKS5 proxy, and open .bnw websites in Firefox.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://robotixxx.github.io/blind-network/">
   <link rel="stylesheet" href="styles.css">
@@ -12,12 +12,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Blind Network">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Blind Network (BNW) 0.0.2 | .bnw Client for Windows and Linux">
-  <meta property="og:description" content="Download BNW, configure its local SOCKS5 proxy, and open experimental .bnw websites.">
+  <meta property="og:title" content="Blind Network (BNW) 0.0.3 | .bnw Client for Windows and Linux">
+  <meta property="og:description" content="Download BNW, configure its local SOCKS5 proxy, and open .bnw websites.">
   <meta property="og:url" content="https://robotixxx.github.io/blind-network/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Blind Network (BNW)">
-  <meta name="twitter:description" content="An experimental client for opening .bnw websites through a local SOCKS5 proxy.">
+  <meta name="twitter:description" content="A client for opening .bnw websites through a local SOCKS5 proxy.">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -26,11 +26,11 @@
       "alternateName": "BNW",
       "applicationCategory": "NetworkingApplication",
       "operatingSystem": "Windows, Linux",
-      "softwareVersion": "0.0.2",
+      "softwareVersion": "0.0.3",
       "url": "https://robotixxx.github.io/blind-network/",
-      "downloadUrl": "https://github.com/robotixxx/blind-network/releases/tag/v0.0.2",
+      "downloadUrl": "https://github.com/robotixxx/blind-network/releases",
       "codeRepository": "https://github.com/robotixxx/blind-network",
-      "description": "Experimental client for opening .bnw websites through a local SOCKS5 proxy."
+      "description": "Client for opening .bnw websites through a local SOCKS5 proxy."
     }
   </script>
 </head>
@@ -40,15 +40,15 @@
   </header>
   <main>
     <h1>Blind Network</h1>
-    <p>BNW is a small experimental client for opening sites with <code>.bnw</code> addresses.</p>
+    <p>BNW opens sites with <code>.bnw</code> addresses through a local SOCKS5 proxy.</p>
 
-    <p><a class="download" href="https://github.com/robotixxx/blind-network/releases/tag/v0.0.2">Download BNW 0.0.2</a></p>
+    <p><a class="download" href="https://github.com/robotixxx/blind-network/releases">Get BNW 0.0.3</a></p>
 
     <h2>Linux install</h2>
     <p>This command works across supported Linux distributions. It does not use a distro package manager.</p>
-    <pre><code>curl -fsSL https://github.com/robotixxx/blind-network/releases/download/v0.0.2/install-linux.sh | sh -s -- --run</code></pre>
+    <pre><code>curl -fsSL https://github.com/robotixxx/blind-network/releases/latest/download/install-linux.sh | sh -s -- --run</code></pre>
     <p>Or use <code>wget</code> if that is what your system has:</p>
-    <pre><code>wget -qO- https://github.com/robotixxx/blind-network/releases/download/v0.0.2/install-linux.sh | sh -s -- --run</code></pre>
+    <pre><code>wget -qO- https://github.com/robotixxx/blind-network/releases/latest/download/install-linux.sh | sh -s -- --run</code></pre>
 
     <h2>First site</h2>
     <p><a href="http://aglisfx5b3kn6ajuk5foc3gyf6lvjmy3ypoetqqzk3zkif4fp6caf6xb.bnw/">aglisfx5b3kn6ajuk5foc3gyf6lvjmy3ypoetqqzk3zkif4fp6caf6xb.bnw</a></p>
@@ -58,8 +58,7 @@
     <p>Help add a reachable BNW relay. The guide covers the systemd service and firewall setup.</p>
     <p><a href="add-a-bnw-relay/">How to add a relay</a></p>
 
-    <p><a href="getting-started/">Setup guide</a> · <a href="host-a-bnw-site/">Host a site</a> · <a href="https://github.com/robotixxx/blind-network">GitHub repository</a></p>
-    <p class="note">BNW 0.0.2 is experimental and unaudited. Avoid sensitive information.</p>
+    <p><a href="getting-started/">Setup guide</a> · <a href="host-a-bnw-site/">Host a site</a> · <a href="release-notes/0.0.3/">0.0.3 changes</a> · <a href="https://github.com/robotixxx/blind-network">GitHub repository</a></p>
   </main>
 </body>
 </html>

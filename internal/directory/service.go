@@ -96,7 +96,18 @@ func (s *Server) handlePublishDescriptor(w http.ResponseWriter, r *http.Request)
 	}
 	key := strings.ToLower(d.Address)
 	s.mu.Lock()
+	previous, existed := s.services[key]
 	s.services[key] = &d
+	if err := s.persistLocked(); err != nil {
+		if existed {
+			s.services[key] = previous
+		} else {
+			delete(s.services, key)
+		}
+		s.mu.Unlock()
+		http.Error(w, "could not save directory state", http.StatusInternalServerError)
+		return
+	}
 	s.mu.Unlock()
 	s.logf("published descriptor for %s (%d intro points)", key, len(d.IntroPoints))
 	w.Header().Set("Content-Type", "application/json")

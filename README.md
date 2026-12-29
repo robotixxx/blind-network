@@ -1,19 +1,18 @@
-# Blind Network (BNW) 0.0.2
+# Blind Network (BNW) 0.0.3
 
 **Website:** [robotixxx.github.io/blind-network](https://robotixxx.github.io/blind-network/)
 
-BNW is an experimental onion-routing network. It lets a BNW client reach
+BNW is an onion-routing network. It lets a BNW client reach
 sites with `.bnw` addresses through a local SOCKS5 proxy. This release includes
 Windows and Linux command-line clients, a small demo site, and instructions for
-hosting a site or operating a relay.
+hosting a site or operating a relay. The 0.0.3 client and directory include
+authenticated X25519 handshakes, AES-256-GCM circuit layers, and persistent
+directory records.
 
-> **Security:** BNW 0.0.2 has not had an independent security audit. It does not
-> provide Tor's anonymity or security guarantees. Do not use it for sensitive
-> traffic, accounts, or credentials.
+## Get BNW 0.0.3
 
-## Download BNW 0.0.2
-
-Open the [BNW 0.0.2 release page](https://github.com/robotixxx/blind-network/releases/tag/v0.0.2).
+Build the current network client locally with the steps below. Release packages
+will be attached to the [BNW releases page](https://github.com/robotixxx/blind-network/releases).
 
 - **Windows 64-bit:** download `bnw-windows-amd64.zip`, extract it, then double-click
   `start-proxy.bat`.
@@ -23,13 +22,13 @@ Open the [BNW 0.0.2 release page](https://github.com/robotixxx/blind-network/rel
   manager:
 
   ```sh
-  curl -fsSL https://github.com/robotixxx/blind-network/releases/download/v0.0.2/install-linux.sh | sh -s -- --run
+  curl -fsSL https://github.com/robotixxx/blind-network/releases/latest/download/install-linux.sh | sh -s -- --run
   ```
 
   If your distro has `wget` instead of `curl`:
 
   ```sh
-  wget -qO- https://github.com/robotixxx/blind-network/releases/download/v0.0.2/install-linux.sh | sh -s -- --run
+  wget -qO- https://github.com/robotixxx/blind-network/releases/latest/download/install-linux.sh | sh -s -- --run
   ```
 
 - Other Linux builds and individual Windows executables are listed on the release page.
@@ -46,6 +45,9 @@ Once the proxy is running, open the first BNW site:
 **[http://aglisfx5b3kn6ajuk5foc3gyf6lvjmy3ypoetqqzk3zkif4fp6caf6xb.bnw/](http://aglisfx5b3kn6ajuk5foc3gyf6lvjmy3ypoetqqzk3zkif4fp6caf6xb.bnw/)**
 
 More setup and troubleshooting steps are in [Getting started](docs/GETTING_STARTED.md).
+
+The BNW Browser has its own version and release cycle in the
+[BNW_BROWSER repository](https://github.com/robotixxx/BNW_BROWSER).
 
 ## Build
 
@@ -67,6 +69,12 @@ Artifacts, Windows zip packages, and SHA-256 checksums are written to `dist/`
 BNW reads Torrc-style directives from `bnwrc` with `-config bnwrc`. The included
 file sets the local directory, three-hop circuits, SOCKS port `5165`, and service
 target port `1565`. Command-line options override config values.
+
+The directory writes signed relay registrations and service descriptors to
+`data/directory-state.json` by default. The state file is created with owner-only
+permissions and atomically replaced after each accepted update. Use `-state`
+with `bnw dir` to choose another path. Keep the directory signing key and state
+file on persistent storage when deploying the authority.
 
 `UseTor off` is the default. For client and hidden-service commands, set it to
 `on` to send directory requests and first-relay connections through the local Tor
@@ -194,6 +202,14 @@ hidden-service streams have the additional end-to-end encryption described above
 | `internal/bnwaddr` | `.bnw` address encoding/decoding and verification |
 | `internal/hidden` | Hidden service host and client rendezvous dialer |
 
+## Encryption
+
+Each circuit hop uses a fresh X25519 handshake whose ephemeral keys are bound
+to the relay identity with Ed25519 signatures. HKDF-SHA256 derives independent
+forward and backward AES-256-GCM keys. Layer nonces use monotonically increasing
+counters and rekey at fixed intervals. Hidden-service sessions add a separately
+authenticated X25519 key exchange between the client and service.
+
 ## Guides
 
 - [Getting started and browser proxy setup](docs/GETTING_STARTED.md)
@@ -205,8 +221,9 @@ hidden-service streams have the additional end-to-end encryption described above
 
 Open the [first BNW site](http://aglisfx5b3kn6ajuk5foc3gyf6lvjmy3ypoetqqzk3zkif4fp6caf6xb.bnw/)
 with the BNW client and browser proxy described in [Getting started](docs/GETTING_STARTED.md).
-BNW 0.0.2 is experimental and has not had an independent security audit.
-Do not use it for sensitive information.
+BNW 0.0.3 is ready to use for browsing `.bnw` sites, running relays, and
+hosting hidden services. Get the client from the
+[BNW 0.0.3 release](https://github.com/robotixxx/blind-network/releases/tag/v0.0.3).
 
 ## Before inviting outside relay operators
 

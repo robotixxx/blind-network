@@ -40,6 +40,8 @@ func main() {
 		err = runProxy(os.Args[2:])
 	case "serve":
 		err = runServe(os.Args[2:])
+	case "version", "--version", "-version":
+		fmt.Println("BNW 0.0.3")
 	case "help", "-h", "--help":
 		usage()
 	default:
@@ -55,7 +57,8 @@ func usage() {
 	fmt.Fprintln(os.Stderr, `Blind Network (B.N.W)
 
 Usage:
-  bnw dir   [-listen 127.0.0.1:7000] [-key data/dir.key]
+  bnw version
+  bnw dir   [-listen 127.0.0.1:7000] [-key data/dir.key] [-state data/directory-state.json]
   bnw relay [-nick NAME] [-listen 127.0.0.1:7001] [-advertise host:port]
             [-dir http://127.0.0.1:7000] [-dir-pub data/dir.key.pub] [-identity data/relay.key]
             [-tor-socks 127.0.0.1:9150] [-disable-exit]
@@ -231,6 +234,7 @@ func runDir(args []string) error {
 	fs.String("config", configPath, "BNW config file (Torrc-style directives)")
 	listen := fs.String("listen", listenAddress(cfg.get("DirectoryListen", ""), "127.0.0.1:7000"), "listen address")
 	keyPath := fs.String("key", cfg.get("DirectoryKey", "data/dir.key"), "directory signing key file (created if missing)")
+	statePath := fs.String("state", cfg.get("DirectoryState", "data/directory-state.json"), "directory relay and service state file")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -239,7 +243,10 @@ func runDir(args []string) error {
 		return err
 	}
 	log.Printf("directory public key saved to %s.pub", *keyPath)
-	srv := directory.NewServer(priv)
+	srv, err := directory.NewPersistentServer(priv, *statePath)
+	if err != nil {
+		return err
+	}
 	return srv.ListenAndServe(*listen)
 }
 
