@@ -37,4 +37,10 @@ a { color: #155e9c; text-underline-offset: .18em; }
 .download { display: inline-block; padding: .55rem .9rem; border-radius: .3rem; color: white; background: #155e9c; text-decoration: none; }
 .download:hover { background: #104b7e; }
 code { padding: .1rem .3rem; border-radius: .2rem; background: #e9edf1; }
+.donation-card { width: min(100%, 25rem); margin: 1rem 0; padding: 1.25rem; border: 1px solid #dce1e6; border-radius: .5rem; background: #fff; }
+.donation-card h2 { margin-top: 0; }
+.qr-link { display: inline-block; line-height: 0; }
+.donation-qr { display: block; width: min(100%, 18rem); height: auto; margin: .5rem auto; }
+.wallet-address { overflow-wrap: anywhere; }
+.wallet-address code { display: inline-block; padding: .45rem .55rem; }
 .note { margin-top: 2.5rem; color: #5f6872; font-size: .9rem; }
