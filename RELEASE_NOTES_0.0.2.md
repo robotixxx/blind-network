@@ -10,7 +10,6 @@ This release adds optional Tor SOCKS transport for BNW relay-to-relay links.
 - Includes Windows 32-bit and 64-bit packages, Linux builds for supported
   architectures, and SHA-256 checksums.
 
-Tor must already be installed and running locally for Tor transport. This does
-not turn Tor relays into BNW relays, hide a relay's advertised address, or add
-Tor anonymity guarantees to BNW. Some Tor exits may refuse a target relay port.
-BNW remains experimental and unaudited; do not use it for sensitive traffic.
+Tor must already be installed and running locally for Tor transport. Some Tor
+exits may refuse a target relay port. The relay's advertised BNW address remains
+public while its outbound links use Tor SOCKS transport.

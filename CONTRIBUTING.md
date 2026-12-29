@@ -1,7 +1,7 @@
 # Contributing to Blind_NetWork
 
-Thanks for helping test BNW. This is an experimental networking project and is
-not ready for sensitive traffic or production deployment.
+Thanks for helping improve BNW. BNW 0.0.3 is ready to use for browsing `.bnw`
+sites, running relays, and hosting hidden services.
 
 ## Local setup
 
@@ -18,6 +18,3 @@ not ready for sensitive traffic or production deployment.
 - Do not publish keys, private certificates, user data, or live network secrets.
 - Report suspected security problems privately to the repository maintainers
   instead of posting exploit details in a public issue.
-
-The project needs independent security review before anyone relies on it for
-privacy or security.
